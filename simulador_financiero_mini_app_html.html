@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador Financiero 🎮</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#020617; color:#e2e8f0; margin:0; padding:20px; }
+    .card { background:#0f172a; border-radius:20px; padding:20px; margin-bottom:20px; box-shadow:0 10px 20px rgba(0,0,0,0.3);} 
+    button { padding:12px 16px; border:none; border-radius:12px; margin:5px; cursor:pointer; font-weight:bold; }
+    .btn { background:#22c55e; color:#022c22; }
+    .btn-danger { background:#ef4444; color:white; }
+    .btn-secondary { background:#38bdf8; color:#022c22; }
+    h2, h3 { margin-top:0; }
+    .bar { height:20px; background:#334155; border-radius:10px; overflow:hidden; margin-top:10px; }
+    .fill { height:100%; background:#22c55e; width:50%; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>🎮 Tu Vida Financiera (Modo Juego)</h2>
+  <p>Perfil: <span id="profile">-</span></p>
+  <p>Dinero: $<span id="money">0</span></p>
+  <div class="bar"><div id="bar" class="fill"></div></div>
+</div>
+
+<div class="card">
+  <h3>👤 Elige tu personaje</h3>
+  <button class="btn" onclick="setProfile('Godín Pro',18000)">💼 Godín Pro</button>
+  <button class="btn" onclick="setProfile('Freelancer Flex',15000)">💻 Freelancer</button>
+  <button class="btn" onclick="setProfile('Startup Mode',12000)">🚀 Emprendedor</button>
+</div>
+
+<div class="card">
+  <h3>🎯 Decisiones (elige sabiamente)</h3>
+  <button class="btn" onclick="action(-1000,'Ahorraste')">💰 Ahorrar $1000</button>
+  <button class="btn-danger" onclick="action(-2000,'Te fuiste de fiesta')">🍻 Fiesta $2000</button>
+  <button class="btn-secondary" onclick="invest()">📈 Invertir $2000</button>
+</div>
+
+<div class="card">
+  <h3>⚡ Evento random</h3>
+  <button class="btn" onclick="eventRandom()">🎲 Lanzar evento</button>
+  <p id="eventText"></p>
+</div>
+
+<div class="card">
+  <h3>🏁 Resultado</h3>
+  <button class="btn" onclick="result()">Ver destino final</button>
+  <p id="resultText"></p>
+</div>
+
+<script>
+let money = 0;
+let invested = false;
+
+function update(){
+  document.getElementById('money').innerText = money;
+  let percent = Math.max(0, Math.min(100, (money/10000)*100));
+  document.getElementById('bar').style.width = percent + '%';
+}
+
+function setProfile(name, income){
+  money = income - 12000;
+  document.getElementById('profile').innerText = name;
+  update();
+}
+
+function action(value, text){
+  money += value;
+  document.getElementById('eventText').innerText = text;
+  update();
+}
+
+function invest(){
+  money -= 2000;
+  invested = true;
+  document.getElementById('eventText').innerText = '📈 Invertiste en tu futuro';
+  update();
+}
+
+function eventRandom(){
+  let events = [
+    {text:'💥 Te enfermaste -$2000', value:-2000},
+    {text:'💻 Freelance +$3000', value:3000},
+    {text:'✈️ Viaje inesperado -$4000', value:-4000},
+    {text:'🎁 Regalo +$2000', value:2000},
+    {text:'📉 Gastos ocultos -$1500', value:-1500}
+  ];
+
+  let e = events[Math.floor(Math.random()*events.length)];
+  money += e.value;
+  document.getElementById('eventText').innerText = e.text;
+  update();
+}
+
+function result(){
+  let text = '';
+  if(money < 0){ text = '💀 Game Over financiero'; }
+  else if(money < 2000){ text = '😅 Sobreviviste apenas'; }
+  else { text = '🏆 Nivel desbloqueado: Finanzas inteligentes'; }
+
+  if(invested){ text += ' + Visionario 🔥'; }
+
+  document.getElementById('resultText').innerText = text;
+}
+</script>
+
+</body>
+</html>
